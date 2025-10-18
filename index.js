@@ -22,6 +22,14 @@ app.all('/test',(req,res)=>{
     }
     res.send(response)
 })
+app.all('/*',(req,res)=>{
+    const response= {
+        status:400,
+        msg:"error: route not found",
+        data:req.body
+    }
+    res.send(response)
+})
 app.listen(port,()=>{
     console.log(` server run on port ${port}`)
     console.log(`Mysql server run on ${process.env.DB_HOST}`)
